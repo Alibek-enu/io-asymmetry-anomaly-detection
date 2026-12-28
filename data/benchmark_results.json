@@ -1,0 +1,22 @@
+{
+  "n_replicates": 30,
+  "injected_per_replicate": 17,
+  "friedman": {
+    "chi2": 780.7916356600684,
+    "p": 2.174982461244104e-165,
+    "kendall_W": 0.5422164136528254,
+    "n_blocks": 240,
+    "k": 7
+  },
+  "mean_rank_F1_antisymmetric": {
+    "kNN distance": 1.519,
+    "Rank ensemble": 2.967,
+    "LOF": 3.14,
+    "Robust Mahalanobis (MCD)": 4.254,
+    "Isolation Forest": 4.492,
+    "PCA reconstruction": 5.412,
+    "MAD z-score (eta only)": 6.217
+  },
+  "best_detector": "kNN distance",
+  "seconds": 232.0
+}

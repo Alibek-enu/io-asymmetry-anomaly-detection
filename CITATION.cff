@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Detectability of inter-industry imbalances: code and results"
+authors:
+  - family-names: Adalbek
+    given-names: Alibek
+    affiliation: "L.N. Gumilyov Eurasian National University; S. Seifullin Kazakh Agro Technical Research University"
+  - family-names: Kerimkhulle
+    given-names: Seyit
+    affiliation: "L.N. Gumilyov Eurasian National University"
+license: MIT
+repository-code: "https://github.com/Alibek-enu/io-asymmetry-anomaly-detection"
+keywords: [input-output tables, matrix asymmetry, anomaly detection, unsupervised learning, Kazakhstan]

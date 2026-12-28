@@ -1,0 +1,106 @@
+{
+  "seed": 42,
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2",
+  "data": {
+    "file": "IOTs_TTL.zip",
+    "sha256": "2ab6a8db08f7e532e8468fed44cf8b9c7a73894ed75e10dad36ed1e1fa0096c4",
+    "source": "OECD Input-Output Tables 2025 edition, TTL (total) flows"
+  },
+  "countries": {
+    "focus": [
+      "KAZ"
+    ],
+    "reference": [
+      "DEU",
+      "FRA",
+      "ITA",
+      "KOR",
+      "NLD",
+      "USA"
+    ],
+    "resource": [
+      "RUS",
+      "NOR",
+      "CAN",
+      "AUS",
+      "CHL"
+    ]
+  },
+  "years": [
+    1995,
+    2022
+  ],
+  "mapping_50_to_7": {
+    "A01": "AGR",
+    "A02": "AGR",
+    "A03": "AGR",
+    "B05": "MNG",
+    "B06": "MNG",
+    "B07": "MNG",
+    "B08": "MNG",
+    "B09": "MNG",
+    "C10T12": "MNF",
+    "C13T15": "MNF",
+    "C16": "MNF",
+    "C17_18": "MNF",
+    "C19": "MNF",
+    "C20": "MNF",
+    "C21": "MNF",
+    "C22": "MNF",
+    "C23": "MNF",
+    "C24A": "MNF",
+    "C24B": "MNF",
+    "C25": "MNF",
+    "C26": "MNF",
+    "C27": "MNF",
+    "C28": "MNF",
+    "C29": "MNF",
+    "C301": "MNF",
+    "C302T309": "MNF",
+    "C31T33": "MNF",
+    "D": "SRV",
+    "E": "SRV",
+    "F": "CST",
+    "G": "TRD",
+    "H49": "TRN",
+    "H50": "TRN",
+    "H51": "TRN",
+    "H52": "TRN",
+    "H53": "TRN",
+    "I": "SRV",
+    "J58T60": "SRV",
+    "J61": "SRV",
+    "J62_63": "SRV",
+    "K": "SRV",
+    "L": "SRV",
+    "M": "SRV",
+    "N": "SRV",
+    "O": "SRV",
+    "P": "SRV",
+    "Q": "SRV",
+    "R": "SRV",
+    "S": "SRV",
+    "T": "SRV"
+  },
+  "shock_periods": {
+    "2009": [
+      2009
+    ],
+    "2014-2015": [
+      2014,
+      2015
+    ],
+    "2020": [
+      2020
+    ]
+  },
+  "data_checks": {
+    "max_row_rel_err": 4.673537576106743e-05,
+    "max_col_rel_err": 2.891644723286883e-08,
+    "negative_flows": 0
+  }
+}

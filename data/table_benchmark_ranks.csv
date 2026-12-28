@@ -1,0 +1,8 @@
+detector,mean_rank
+kNN distance,1.51875
+Rank ensemble,2.966666666666667
+LOF,3.1395833333333334
+Robust Mahalanobis (MCD),4.254166666666666
+Isolation Forest,4.491666666666666
+PCA reconstruction,5.4125
+MAD z-score (eta only),6.216666666666667

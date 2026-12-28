@@ -1,0 +1,13 @@
+{
+  "critical_difference": 0.5815506426786923,
+  "mean_ranks": {
+    "Isolation Forest": 4.492,
+    "LOF": 3.14,
+    "MAD (\u03b7 only)": 6.217,
+    "PCA": 5.412,
+    "Ensemble": 2.967,
+    "MCD": 4.254,
+    "kNN distance": 1.519
+  },
+  "font": "TeX Gyre Pagella"
+}
