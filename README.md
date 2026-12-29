@@ -6,7 +6,7 @@ Code, results and figures for the article
 
 The flow matrix Z of each economy (7 sectors, OECD Input–Output Tables 2025, 1995–2022, 12 economies) is split into a symmetric part S and an antisymmetric part K. Bounded, scale-invariant asymmetry features (η, AI, LA) are computed, six unsupervised detectors (kNN, LOF, Isolation Forest, MCD, PCA, rank ensemble) are compared on injected perturbations with known answers, and three theorems on the detection probability (ROC AUC) are checked numerically on the panel.
 
-An extension repeats the analysis on the full 50-industry tables of all 80 economies: it identifies five digital-platform industries (J62_63, N, M, K, J61) from the flow matrices and the OECD taxonomy of digital-intensive sectors, finds the most symmetric industries with row norm ‖Q_s·‖₁ < 1 in each economy, and regulates the antisymmetric part K of Kazakhstan's flows toward an etalon of ten advanced digital economies (minimum-norm rescaling, Proposition 7), with the resulting price effects.
+An extension repeats the analysis on the full 50-industry tables of all 80 economies: it identifies four digital-platform industries (J62_63, N, M, K) from the flow matrices and the OECD taxonomy of digital-intensive sectors, finds the most symmetric industries with row norm ‖q_s·‖₁ < 1 in each economy, aggregates each economy into a five-sector matrix (the four digital-platform industries and the rest of the economy), and regulates its antisymmetric part K for Kazakhstan toward an etalon of ten advanced digital economies (minimum-norm rescaling, Proposition 7), with the resulting price effects.
 
 ## Repository contents
 
