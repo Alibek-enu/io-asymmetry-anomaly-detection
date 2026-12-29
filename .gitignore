@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 data/ICIO2025/
+.cache/
