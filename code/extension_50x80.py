@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 Extension to 50 industries and 80 economies (OECD IOTs 2025, TTL, 1995-2022):
-  (1) four digital-platform industries: platform features from Z (sales breadth, intermediate-sales share,
+  (1) four platform-intensive digital industries: platform features from Z (sales breadth, intermediate-sales share,
       growth), restricted to the 'High' digital-intensity sectors of Calvino et al. (2018, Table 3);
   (2) symmetric industries with ||Q_s.||_1 < 1, Q = X^-1/2 Z X^-1/2 (similar to A = Z X^-1), per economy;
-  (3) five-sector digital matrix: the four digital-platform industries and the rest of the economy;
-      etalon = median of the 10 large economies with the highest digital-platform output share;
+  (3) five-sector digital matrix: the four platform-intensive digital industries and the rest of the economy;
+      etalon = median of the 10 large economies with the highest platform-intensive digital output share;
   (4) regulation of K towards the etalon for Kazakhstan, Z' = S + mu K on the off-diagonal flows of the
       five-sector matrix (Proposition 7), with the price effect P' = v (I - A')^-1 at fixed v; the same rule on
       the whole 50-industry matrix is computed as a counterexample.
@@ -42,7 +42,7 @@ for n in names:
 late = [Y.index(y) for y in (2020, 2021, 2022)]; early = [Y.index(y) for y in (1995, 1996, 1997)]; y22 = Y.index(2022)
 kz = C.index("KAZ")
 
-# ------------------------------------------------------------------ (1) digital-platform sectors
+# ------------------------------------------------------------------ (1) platform-intensive digital sectors
 def entropy_rows(M):
     M = M.copy(); np.fill_diagonal(M, 0); s = M.sum(1, keepdims=True)
     P = np.divide(M, s, out=np.zeros_like(M), where=s > 0)
@@ -62,7 +62,7 @@ km = KMeans(5, n_init=50, random_state=42).fit(Xs); med["cluster"] = km.labels_
 med["platform_score"] = Xs.sum(1)
 HIGH = ["C29", "C301", "C302T309", "J61", "J62_63", "K", "M", "N", "S"]   # Calvino et al. (2018), Table 3, High (2013-15)
 RANK = med.loc[HIGH, "platform_score"].sort_values(ascending=False)
-D4 = RANK.index[:4].tolist()                     # four digital-platform industries; the fifth sector is the rest
+D4 = RANK.index[:4].tolist()                     # four platform-intensive digital industries; the fifth sector is the rest
 plat_cl = med.groupby("cluster")["platform_score"].mean().idxmax()
 med["platform_cluster"] = med.cluster == plat_cl; med["digital_high"] = med.index.isin(HIGH)
 med.to_csv(os.path.join(ROOT, "data", "ext_platform_features.csv"))
@@ -170,14 +170,14 @@ OUT = os.path.join(ROOT, "figures", "extension"); os.makedirs(OUT, exist_ok=True
 def save(fig, name):
     fig.savefig(os.path.join(OUT, name), dpi=DPI, bbox_inches="tight", pad_inches=0.03); plt.close(fig)
 
-# Figure 9: eta of the five-sector digital matrix vs digital-platform share, 80 economies
+# Figure 9: eta of the five-sector digital matrix vs platform-intensive digital share, 80 economies
 fig, ax = plt.subplots(figsize=(W, 3.0))
 ax.scatter(dshare * 100, ETA5, s=14, color="0.65", lw=0, label="80 economies")
 ax.scatter(dshare[ref_idx] * 100, ETA5[ref_idx], s=22, color=REFC, marker="s", lw=0, label="Etalon group")
 ax.scatter([dshare[kz] * 100], [ETA5[kz]], s=40, color=KAZC, marker="D", lw=0, label="Kazakhstan", zorder=3)
 ax.axhline(eta_s, color=REFC, ls="--", lw=0.9); ax.text(0.99, eta_s + 0.008, f"η* = {num(eta_s)}", color=REFC, fontsize=8, ha="right", transform=ax.get_yaxis_transform())
 ax.annotate("KAZ", (dshare[kz] * 100, ETA5[kz]), xytext=(5, 3), textcoords="offset points", fontsize=8, color=KAZC)
-ax.set_xlabel("Output share of the four digital-platform industries, 2022 (%)"); ax.set_ylabel("Asymmetry η, five-sector matrix, 2022")
+ax.set_xlabel("Output share of the four platform-intensive digital industries, 2022 (%)"); ax.set_ylabel("Asymmetry η, five-sector matrix, 2022")
 XMAX = 35
 for i in np.where(dshare * 100 > XMAX)[0]:                 # outliers drawn at the edge with their value
     ax.scatter([XMAX], [ETA5[i]], s=14, color="0.65", marker=">", lw=0)
@@ -196,15 +196,15 @@ for s in D4:                                      # panel (b) names the most sym
     off, ha = ((-5, -11), "right") if s == "J62_63" else ((3, 2), "left")
     a.annotate(s, (sm.symmetry_median[s], sm.Brow_norm_median[s]), xytext=off, textcoords="offset points", fontsize=8, color=DIGC, ha=ha)
 a.set_xlabel(r"Symmetry $\psi_s$, median of 80"); a.set_ylabel(r"$\|q_{s\cdot}\|_1$, median of 80")
-a.legend(handles=[Line2D([], [], marker="o", ls="", color=DIGC, label="Digital-platform"), Line2D([], [], marker="o", ls="", color="0.55", label="Other")],
-         loc="upper right", fontsize=8, handletextpad=0.2); letter(a, "a", dx=-0.2)
+a.legend(handles=[Line2D([], [], marker="o", ls="", color=DIGC, label="Platform-intensive digital"), Line2D([], [], marker="o", ls="", color="0.55", label="Other")],
+         loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=8, handletextpad=0.2, columnspacing=1.0); letter(a, "a", dx=-0.2)
 b = axs[1]; fr = freq.head(10)[::-1]
 b.barh(range(len(fr)), fr.values, color=[DIGC if s in D4 else "0.55" for s in fr.index], height=0.7)
 b.set_yticks(range(len(fr))); b.set_yticklabels(fr.index); b.set_xlabel("Economies, top-5 count")
 letter(b, "b", dx=-0.3)
 fig.subplots_adjust(wspace=0.45); save(fig, "Figure_ext_symmetric_sectors.png")
 
-# Figure 11: symmetry of the digital-platform industries across 80 economies
+# Figure 11: symmetry of the platform-intensive digital industries across 80 economies
 fig, ax = plt.subplots(figsize=(W, 2.8))
 data = [SYM[:, IND.index(s)][np.isfinite(SYM[:, IND.index(s)])] for s in D4]
 bp = ax.boxplot(data, widths=0.5, patch_artist=True, medianprops=dict(color="black", lw=1), flierprops=dict(markersize=2, markerfacecolor="0.6", markeredgecolor="0.6"))
