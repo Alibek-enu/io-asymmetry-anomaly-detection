@@ -200,6 +200,145 @@
       36.44683334889231
     ]
   ],
+  "robust": {
+    "weights_draws": 2000,
+    "weights_same_share": 0.9855,
+    "drop_one_feature": {
+      "sell_breadth": [
+        "J62_63",
+        "N",
+        "M",
+        "K"
+      ],
+      "int_share": [
+        "J62_63",
+        "N",
+        "M",
+        "K"
+      ],
+      "growth": [
+        "N",
+        "M",
+        "J62_63",
+        "K"
+      ]
+    },
+    "etalon": {
+      "top5_share": {
+        "members": [
+          "IRL",
+          "GBR",
+          "NLD",
+          "USA",
+          "SGP"
+        ],
+        "eta_star": 0.4189537509821781,
+        "mu": 0.7408783986292091,
+        "colsum_max": 0.5204336328215532
+      },
+      "top10_share": {
+        "members": [
+          "IRL",
+          "GBR",
+          "NLD",
+          "USA",
+          "SGP",
+          "BEL",
+          "FRA",
+          "ISR",
+          "CHE",
+          "SWE"
+        ],
+        "eta_star": 0.4104221249022892,
+        "mu": 0.7226964814856824,
+        "colsum_max": 0.5229969052294545
+      },
+      "top15_share": {
+        "members": [
+          "IRL",
+          "GBR",
+          "NLD",
+          "USA",
+          "SGP",
+          "BEL",
+          "FRA",
+          "ISR",
+          "CHE",
+          "SWE",
+          "AUS",
+          "DEU",
+          "CAN",
+          "DNK",
+          "ITA"
+        ],
+        "eta_star": 0.4168242301234027,
+        "mu": 0.7363182314194836,
+        "colsum_max": 0.5210765216155034
+      },
+      "top20_share": {
+        "members": [
+          "IRL",
+          "GBR",
+          "NLD",
+          "USA",
+          "SGP",
+          "BEL",
+          "FRA",
+          "ISR",
+          "CHE",
+          "SWE",
+          "AUS",
+          "DEU",
+          "CAN",
+          "DNK",
+          "ITA",
+          "AUT",
+          "ZAF",
+          "ESP",
+          "JPN",
+          "CZE"
+        ],
+        "eta_star": 0.4110968893062966,
+        "mu": 0.7241260474174138,
+        "colsum_max": 0.5227953661464658
+      },
+      "top10_absolute": {
+        "members": [
+          "USA",
+          "CHN",
+          "DEU",
+          "GBR",
+          "FRA",
+          "JPN",
+          "IND",
+          "CAN",
+          "ITA",
+          "AUS"
+        ],
+        "eta_star": 0.43214603861532225,
+        "mu": 0.7694650064883374,
+        "colsum_max": 0.5164035152832118
+      },
+      "top10_share_plus_CHN": {
+        "members": [
+          "IRL",
+          "GBR",
+          "NLD",
+          "USA",
+          "SGP",
+          "BEL",
+          "FRA",
+          "ISR",
+          "CHE",
+          "SWE",
+          "CHN"
+        ],
+        "eta_star": 0.4080854863003223,
+        "mu": 0.7177570455329098,
+        "colsum_max": 0.5236932630331114
+      }
+    }
+  },
   "dynamics": {
     "mu_1995": 0.9693149681196376,
     "mu_2022": 0.7226964814856824,

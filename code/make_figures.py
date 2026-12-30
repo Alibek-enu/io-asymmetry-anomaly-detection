@@ -82,10 +82,10 @@ def kaz_K(root, year):
 # ---------------------------------------------------------------- Figure 1: workflow
 def fig_workflow(root):
     Zt, S, K = kaz_K(root, 2022)
-    Hh = 4.3
+    Hh, YL = 6.3, 116
     fig = plt.figure(figsize=(W, Hh))
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 78); ax.axis("off")
-    ux, uy = 100 / W, 78 / Hh
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, YL); ax.axis("off")
+    ux, uy = 100 / W, YL / Hh
 
     def box(x, y, w, h, title, body, fc):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2", fc=fc, ec="#4D4D4D", lw=0.7))
@@ -97,8 +97,8 @@ def fig_workflow(root):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="-|>", color="#4D4D4D", lw=0.9, shrinkA=0, shrinkB=0))
 
-    blue, green, orange = "#E8F1FA", "#EAF5EA", "#FDF1E2"
-    top, th = 44, 33
+    blue, green, orange, violet = "#E8F1FA", "#EAF5EA", "#FDF1E2", "#F1ECF7"
+    top, th = 82, 33
     box(1, top, 29, th, "1. Data", "OECD IOTs 2025,\ntotal flows\n12 economies, 1995–2022\n50 industries → 7 sectors\n336 matrices Z (7 × 7)", blue)
     box(35, top, 30, th, r"2. Split $\tilde{Z} = S + K$", "", blue)
     ax.text(50, top + th - 6.6, "Kazakhstan, 2022", ha="center", va="top", fontsize=8, color=GREY)
@@ -106,7 +106,7 @@ def fig_workflow(root):
     vm = np.abs(Zt).max(); side = 0.40
     for i, (M, lab) in enumerate([(Zt, r"$\tilde{Z}$"), (S, r"$S$"), (K, r"$K$")]):
         x0 = 36.6 + i * 9.6
-        sub = fig.add_axes([x0 / 100, (top + 9.5) / 78, side / W, side / Hh])
+        sub = fig.add_axes([x0 / 100, (top + 9.5) / YL, side / W, side / Hh])
         sub.imshow(M, cmap="RdBu_r", vmin=-vm, vmax=vm); sub.set_xticks([]); sub.set_yticks([])
         for sp in sub.spines.values(): sp.set_color("#4D4D4D"); sp.set_linewidth(0.5)
         ax.text(x0 + side * ux / 2, top + 8.6, lab, ha="center", va="top", fontsize=9)
@@ -114,15 +114,24 @@ def fig_workflow(root):
             ax.text(x0 + side * ux + (9.6 - side * ux) / 2, top + 9.5 + side * uy / 2, "=" if i == 0 else "+",
                     ha="center", va="center", fontsize=10)
     arrow(30.6, top + th / 2, 34.4, top + th / 2); arrow(65.6, top + th / 2, 69.4, top + th / 2)
-    bot, bh = 2, 36
-    box(1, bot, 29, bh, "4. Validation",
+    mid, mh = 40, 36
+    box(1, mid, 29, mh, "4. Validation",
         "Shocks in 5% of country-years\nS1 sector antisymmetric\nS2 pair antisymmetric\nS3 pair symmetric (control)\nS4 scaling (control)\n6 detectors × 3 feature sets\n30 replicates; ROC/PR AUC", green)
-    box(35, bot, 30, bh, "5. Selection",
+    box(35, mid, 30, mh, "5. Selection",
         "Features: F1\nDetectors: kNN, LOF,\nIsolation Forest\nConsensus: ≥ 2 of 3\n(top 5%)\nLocalisation: occlusion", green)
-    box(70, bot, 29, bh, "6. Application",
+    box(70, mid, 29, mh, "6. Application",
         "Kazakhstan vs\n11 economies:\nlevel and trend of η,\nsector roles, regimes,\nanomalous years,\nstability checks", orange)
     ax.plot([84.5, 84.5, 15.5, 15.5], [top - 0.6, top - 2.6, top - 2.6, top - 3.2], color="#4D4D4D", lw=0.9)
-    arrow(15.5, top - 3.4, 15.5, bot + bh + 0.6)
+    arrow(15.5, top - 3.4, 15.5, mid + mh + 0.6)
+    arrow(30.6, mid + mh / 2, 34.4, mid + mh / 2); arrow(65.6, mid + mh / 2, 69.4, mid + mh / 2)
+    bot, bh = 2, 31
+    box(1, bot, 29, bh, "7. Extension data", "80 economies, 1995–2022\n50 industries\n2240 matrices Z (50 × 50)", violet)
+    box(35, bot, 30, bh, "8. Industries and etalon",
+        "4 platform-intensive digital\nindustries; symmetric\nindustries with row norm < 1;\netalon: 10 digital economies", violet)
+    box(70, bot, 29, bh, "9. Regulation of K",
+        "Five-sector matrix\nZ′ = S + μK (Prop. 7)\nproductivity check,\nprice effect, Kazakhstan", violet)
+    ax.plot([84.5, 84.5, 15.5, 15.5], [mid - 0.6, mid - 2.6, mid - 2.6, mid - 3.2], color="#4D4D4D", lw=0.9)
+    arrow(15.5, mid - 3.4, 15.5, bot + bh + 0.6)
     arrow(30.6, bot + bh / 2, 34.4, bot + bh / 2); arrow(65.6, bot + bh / 2, 69.4, bot + bh / 2)
     return fig
 

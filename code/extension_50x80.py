@@ -146,6 +146,26 @@ SUM["kaz_digital_share"] = float(dshare[kz]); SUM["etalon_digital_share_range"] 
 SUM["platform_kmeans_k"] = 5
 SUM["top_flow_pairs"] = [[p[0], p[1], float(p[2])] for p in pairs[:6]]
 
+# ------------------------------------------------------------------ robustness: platform-score weights and etalon definition
+rng = np.random.default_rng(42); hi = [list(med.index).index(h) for h in HIGH]
+W_ = rng.dirichlet(np.ones(3), 2000) * 3
+same = [set(np.array(HIGH)[np.argsort(-(Xs[hi] @ w))[:4]]) == set(D4) for w in W_]
+drop = {}
+for j, nm in enumerate(["sell_breadth", "int_share", "growth"]):
+    w = np.ones(3); w[j] = 0
+    drop[nm] = np.array(HIGH)[np.argsort(-(Xs[hi] @ w))[:4]].tolist()
+dabs = X5[:, y22, :4].sum(1)
+def etalon_case(idx):
+    tgt = float(np.median(ETA5[idx])); m_, _, _ = scale(ZK, tgt)
+    return {"members": [C[i] for i in idx], "eta_star": tgt, "mu": float(m_), "colsum_max": colmax(regulate(ZK, m_), XK)}
+order_big = [i for i in np.argsort(-dshare) if big[i]]
+cases = {f"top{n}_share": etalon_case(order_big[:n]) for n in (5, 10, 15, 20)}
+cases["top10_absolute"] = etalon_case(list(np.argsort(-dabs)[:10]))
+cases["top10_share_plus_CHN"] = etalon_case(order_big[:10] + [C.index("CHN")])
+SUM["robust"] = {"weights_draws": len(W_), "weights_same_share": float(np.mean(same)), "drop_one_feature": drop, "etalon": cases}
+pd.DataFrame([{"case": k, "n": len(v["members"]), "members": " ".join(v["members"]), "eta_star": v["eta_star"], "mu": v["mu"],
+               "colsum_max": v["colsum_max"]} for k, v in cases.items()]).to_csv(os.path.join(ROOT, "data", "ext_robustness_etalon.csv"), index=False)
+
 # ------------------------------------------------------------------ dynamics 1995-2022
 ETA5t = np.array([[eta(Z5[c, t]) for t in range(nY)] for c in range(nC)])
 MU = np.zeros(nY); MOV = np.zeros(nY); CS = np.zeros(nY)
